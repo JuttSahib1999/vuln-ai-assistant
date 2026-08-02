@@ -1,0 +1,27 @@
+# VulnAI Assistant Configuration
+
+nvd:
+  api_url: "https://services.nvd.nist.gov/rest/json/cves/2.0"
+  api_key: ""  # Optional: Add NVD API key for higher rate limits
+  timeout: 30
+  retry_attempts: 3
+
+output:
+  default_format: "console"  # console, json, html
+  color_output: true
+  save_reports: false
+  report_directory: "./reports"
+
+ai_engine:
+  risk_thresholds:
+    critical: 9.0
+    high: 7.0
+    medium: 4.0
+    low: 0.1
+  
+  analysis_categories:
+    - network_exposure
+    - privilege_escalation
+    - data_confidentiality
+    - system_integrity
+    - availability_impact

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVE Analysis Report - {{CVE_ID}}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header h2 {
+            font-size: 1.8em;
+            opacity: 0.9;
+        }
+        
+        .section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        td, th {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .severity-critical {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        
+        .severity-high {
+            color: #fd7e14;
+            font-weight: bold;
+        }
+        
+        .severity-medium {
+            color: #ffc107;
+            font-weight: bold;
+        }
+        
+        .severity-low {
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        ul, ol {
+            margin-left: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            margin-top: 30px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .badge-critical {
+            background-color: #dc3545;
+        }
+        
+        .badge-high {
+            background-color: #fd7e14;
+        }
+        
+        .badge-medium {
+            background-color: #ffc107;
+            color: #333;
+        }
+        
+        .badge-low {
+            background-color: #28a745;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>VulnAI Assistant - Security Analysis</h1>
+            <h2>CVE Analysis Report: {{CVE_ID}}</h2>
+        </div>
+        
+        <div class="section">
+            <h3>Vulnerability Description</h3>
+            <p>{{DESCRIPTION}}</p>
+        </div>
+        
+        <div class="section">
+            <h3>Severity Information</h3>
+            <p>
+                <strong>CVSS Score:</strong> 
+                <span class="badge badge-{{SEVERITY_CLASS}}">{{CVSS_SCORE}}</span>
+            </p>
+            <p>
+                <strong>Severity Level:</strong> 
+                <span class="severity-{{SEVERITY_CLASS}}">{{SEVERITY}}</span>
+            </p>
+        </div>
+        
+        <div class="section">
+            <h3>Impact Assessment</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Impact Level</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{IMPACT_TABLE}}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h3>Affected Systems</h3>
+            <ul>
+                {{AFFECTED_SYSTEMS}}
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h3>Exploitation Risk Assessment</h3>
+            <p>
+                <strong>Risk Level:</strong> 
+                <span class="severity-{{RISK_CLASS}}">{{RISK_LEVEL}}</span>
+            </p>
+            <h4>Risk Factors:</h4>
+            <ul>
+                {{RISK_FACTORS}}
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h3>Recommended Remediation Steps</h3>
+            <ol>
+                {{REMEDIATION_STEPS}}
+            </ol>
+        </div>
+        
+        <div class="footer">
+            <p><strong>VulnAI Assistant v1.0.0</strong></p>
+            <p>Author: Abdul Muqeet Tabraiz</p>
+            <p>Report Generated: {{TIMESTAMP}}</p>
+            <p style="margin-top: 10px;">
+                <small>
+                    <a href="https://github.com/JuttSahib1999/vuln-ai-assistant" target="_blank">GitHub Repository</a> | 
+                    <a href="https://www.linkedin.com/in/abdul-muqeet-tabraiz/" target="_blank">LinkedIn</a>
+                </small>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
